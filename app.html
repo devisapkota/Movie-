@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div id="header"></div>
+    <div id="hero"></div>
+    <div id="banner"></div>
+    <div id="movies"></div>
+    <div id="musicstudio"></div>
+    <div id ="outdoor-event"></div>
+     <div id="popular-event"></div>
+      <div id="sport"></div>
+      <div id="gaming-event"></div>
+      <div id="trending"></div>
+      <div id="footer"></div>
+      <div id="map"></div>
+
+          <script src="assets/js/components-loader.js"></script>
+          <script>
+// ================================
+// Mobile Menu Toggle
+// ================================
+const hamburger = document.querySelector(".header_hamburger");
+const nav = document.querySelector(".header_nav");
+
+hamburger?.addEventListener("click", () => {
+    nav.classList.toggle("active");
+
+    // Add animation to hamburger
+    hamburger.classList.toggle("open");
+});
+
+// ================================
+// Smooth Scroll for Header Navigation
+// ================================
+document.querySelectorAll(".header_nav_link").forEach(link => {
+    link.addEventListener("click", (e) => {
+        const targetId = link.getAttribute("href");
+
+        if (targetId.startsWith("#")) {
+            e.preventDefault();
+            const section = document.querySelector(targetId);
+            section?.scrollIntoView({ behavior: "smooth" });
+        }
+    });
+});
+
+// ================================
+// Search Input Focus Glow
+// ================================
+const searchInput = document.querySelector(".header_search_input");
+
+searchInput?.addEventListener("focus", () => {
+    searchInput.style.borderColor = "var(--accent)";
+});
+
+searchInput?.addEventListener("blur", () => {
+    searchInput.style.borderColor = "var(--border)";
+});
+
+// ================================
+// Card Click Action
+// ================================
+document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => {
+        const title = card.querySelector(".card_title")?.textContent || "Item";
+        alert(`You clicked on: ${title}`);
+    });
+});
+
+// ================================
+// Hero CTA Buttons
+// ================================
+document.querySelectorAll(".hero_cta .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        console.log(`Button clicked: ${btn.textContent.trim()}`);
+    });
+});
+
+// ================================
+// Sticky Header Shadow on Scroll
+// ================================
+window.addEventListener("scroll", () => {
+    const header = document.querySelector(".header");
+    if (window.scrollY > 10) {
+        header.style.boxShadow = "var(--shadow-md)";
+    } else {
+        header.style.boxShadow = "none";
+    }
+});
+</script>
+</body>
+</html>

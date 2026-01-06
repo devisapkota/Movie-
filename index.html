@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShowTime - Book Movies, Events & Sports</title>
+    <style>
+        /* ==================== CSS Variables ==================== */
+        :root {
+            --bg: #1a1a1f;
+            --bg-secondary: #25252d;
+            --card: #2b2b35;
+            --text: #ffffff;
+            --text-muted: #a0a0a8;
+            --accent: #f84464;
+            --accent-hover: #e03350;
+            --border: #3a3a45;
+            --overlay: rgba(0, 0, 0, 0.7);
+            --success: #34c759;
+            --warning: #ff9500;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+            
+            --container-width: 1440px;
+            --header-height: 70px;
+        }
+
+        /* ==================== Reset & Base ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+
+        input {
+            font-family: inherit;
+            outline: none;
+        }
+
+        /* ==================== Utility Classes ==================== */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .section_head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .section_title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .section_action {
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .section_action:hover {
+            color: var(--accent-hover);
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            gap: var(--spacing-md);
+        }
+
+        .grid--cards {
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        }
+
+        /* Button Styles */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn--primary {
+            background-color: var(--accent);
+            color: var(--text);
+        }
+
+        .btn--primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn--ghost {
+            background-color: transparent;
+            border: 2px solid var(--border);
+            color: var(--text);
+        }
+
+        .btn--ghost:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Input Styles */
+        .input {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1rem;
+            color: var(--text);
+            width: 100%;
+        }
+
+        .input:focus {
+            border-color: var(--accent);
+        }
+
+        /* Badge Styles */
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge--success {
+            background-color: var(--success);
+            color: var(--text);
+        }
+
+        .badge--warning {
+            background-color: var(--warning);
+            color: var(--text);
+        }
+
+        /* ==================== Header ==================== */
+        .header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: var(--header-height);
+        }
+
+        .header_container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .header_logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header_nav {
+            display: flex;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        .header_nav_link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .header_nav_link:hover {
+            color: var(--accent);
+        }
+
+        .header_nav_link:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .header_search {
+            flex: 1;
+            max-width: 400px;
+            margin: 0 var(--spacing-lg);
+            position: relative;
+        }
+
+        .header_search_input {
+            padding-left: 2.5rem;
+        }
+
+        .header_search_icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .header_actions {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+        }
+
+        .header_location {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background-color: var(--bg);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+
+        .header_location:hover {
+            background-color: var(--card);
+        }
+
+        .header_hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .header_hamburger span {
+            width: 24px;
+            height: 2px;
+            background-color: var(--text);
+            transition: all 0.3s;
+        }
+
+        /* ==================== Main Wrapper ==================== */
+        .main {
+            min-height: calc(100vh - var(--header-height));
+        }
+
+        /* ==================== Hero Banner ==================== */
+        .hero {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f84464 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://picsum.photos/seed/hero/1920/500') center/cover;
+            opacity: 0.3;
+        }
+
+        .hero_content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            padding: var(--spacing-lg);
+        }
+
+        .hero_title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: var(--spacing-md);
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero_subtitle {
+            font-size: 1.25rem;
+            margin-bottom: var(--spacing-xl);
+            opacity: 0.95;
+        }
+
+        .hero_cta {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== Promo Banner ==================== */
+        .promo_banner {
+            background: linear-gradient(90deg, #f84464 0%, #ff6b6b 100%);
+            padding: var(--spacing-md) 0;
+        }
+
+        .promo_content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--spacing-md);
+        }
+
+        .promo_text {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .promo_link {
+            color: var(--text);
+            text-decoration: underline;
+            font-weight: 700;
+        }
+
+        /* ==================== Card Component ==================== */
+        .card {
+            background-color: var(--card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent);
+        }
+
+        .card:focus {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .card_img {
+            position: relative;
+            padding-top: 150%;
+            background-color: var(--bg-secondary);
+            overflow: hidden;
+        }
+
+        .card_img img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card_badge {
+            position: absolute;
+            top: var(--spacing-sm);
+            right: var(--spacing-sm);
+        }
+
+        .card_body {
+            padding: var(--spacing-md);
+        }
+
+        .card_title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .card_meta {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .card_venue {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .card_tags {
+            display: flex;
+            gap: var(--spacing-xs);
+            margin-top: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        .card_tag {
+            background-color: var(--bg-secondary);
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ==================== Trending Searches ==================== */
+        .trending {
+            background-color: var(--bg-secondary);
+            padding: var(--spacing-lg) 0;
+        }
+
+        .trending_title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .trending_links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+
+        .trending_link {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            background-color: var(--card);
+            border-radius: var(--radius-md);
+        }
+
+        .trending_link:hover {
+            color: var(--accent);
+            background-color: var(--bg);
+        }
+
+        /* ==================== Footer ==================== */
+        .footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: var(--spacing-xl) 0 var(--spacing-md);
+        }
+
+        .footer_main {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .footer_brand {
+            max-width: 400px;
+        }
+
+        .footer_logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer_description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer_social {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .footer_social_link {
+            width: 40px;
+            height: 40px;
+            background-color: var(--card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .footer_social_link:hover {
+            background-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .footer_section_title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer_links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .footer_link {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer_link:hover {
+            color: var(--accent);
+        }
+
+        .footer_map {
+            margin-top: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .footer_map iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+
+        .footer_bottom {
+            border-top: 1px solid var(--border);
+            padding-top: var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+
+        .footer_copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer_developer {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer_developer strong {
+            color: var(--accent);
+        }
+
+        /* ==================== Scroll Snap for Mobile ==================== */
+        .scroll_container {
+            display: none;
+        }
+
+        /* ==================== Responsive Design ==================== */
+        @media (max-width: 1024px) {
+            :root {
+                --spacing-xl: 2rem;
+            }
+
+            .section_title {
+                font-size: 1.5rem;
+            }
+
+            .hero_title {
+                font-size: 2.5rem;
+            }
+
+            .footer_main {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header_nav,
+            .header_search,
+            .header_location {
+                display: none;
+            }
+
+            .header_hamburger {
+                display: flex;
+            }
+
+            .hero {
+                height: 400px;
+            }
+
+            .hero_title {
+                font-size: 2rem;
+            }
+
+            .hero_subtitle {
+                font-size: 1rem;
+            }
+
+            /* Mobile scroll snap for cards */
+            .grid--cards {
+                grid-template-columns: repeat(8, 70vw);
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                gap: var(--spacing-sm);
+            }
+
+            .grid--cards::-webkit-scrollbar {
+                display: none;
+            }
+
+            .grid--cards .card {
+                scroll-snap-align: start;
+            }
+
+            .promo_content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer_main {
+                grid-template-columns: 1fr;
+            }
+
+            .footer_bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --spacing-md: 1rem;
+                --spacing-lg: 1.5rem;
+            }
+
+            .container {
+                padding: 0 var(--spacing-sm);
+            }
+
+            .section_title {
+                font-size: 1.25rem;
+            }
+
+            .hero {
+                height: 300px;
+            }
+
+            .hero_title {
+                font-size: 1.75rem;
+            }
+
+            .hero_cta {
+                flex-direction: column;
+            }
+
+            .grid--cards {
+                grid-template-columns: repeat(8, 80vw);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+     <div id="header"></div>
+    <!-- <header class="header">
+        <div class="container header_container">
+            <a href="#" class="header_logo" aria-label="ShowTime Home">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="6" fill="currentColor"/>
+                    <path d="M16 8L20 14H12L16 8Z" fill="white"/>
+                    <path d="M16 24L12 18H20L16 24Z" fill="white"/>
+                </svg>
+                ShowTime
+            </a>
+
+            <nav class="header_nav" aria-label="Main navigation">
+                <a href="#movies" class="header_nav_link">Movies</a>
+                <a href="#events" class="header_nav_link">Events</a>
+                <a href="#sports" class="header_nav_link">Sports</a>
+                <a href="#plays" class="header_nav_link">Plays</a>
+                <a href="#activities" class="header_nav_link">Activities</a>
+            </nav>
+
+            <div class="header_search">
+                <span class="header_search_icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M9 2C5.13 2 2 5.13 2 9s3.13 7 7 7c1.38 0 2.65-.4 3.72-1.08l5.18 5.18 1.42-1.42-5.18-5.18C14.6 11.65 15 10.38 15 9c0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5 2.24-5 5-5z"/>
+                    </svg>
+                </span>
+                <input type="search" class="input header_search_input" placeholder="Search for Movies, Events, Plays, Sports" aria-label="Search"/>
+            </div>
+
+            <div class="header_actions">
+                <button class="header_location" aria-label="Select location">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 0C5.24 0 3 2.24 3 5c0 3.5 5 11 5 11s5-7.5 5-11c0-2.76-2.24-5-5-5zm0 7.5C6.9 7.5 6 6.6 6 5.5S6.9 3.5 8 3.5s2 .9 2 2-.9 2-2 2z"/>
+                    </svg>
+                    New York
+                </button>
+                <button class="btn btn--primary">Sign In</button>
+            </div>
+
+            <button class="header_hamburger" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header> -->
+
+    <!-- Main Content Wrapper -->
+    <main class="main">
+        <!-- Hero Banner -->
+         <div id="hero"></div>
+        <!-- <section class="hero">
+            <div class="hero_content">
+                <h1 class="hero_title">Experience Entertainment Like Never Before</h1>
+                <p class="hero_subtitle">Book tickets for movies, events, sports, and more in just a few clicks</p>
+                <div class="hero_cta">
+                    <button class="btn btn--primary">Explore Now</button>
+                    <button class="btn btn--ghost">Download App</button>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- Promo Banner -->
+         <div id="banner"></div>
+        <!-- <section class="promo_banner">
+            <div class="container">
+                <div class="promo_content">
+                    <p class="promo_text">🎉 Special Offer: Get 20% off on your first booking!</p>
+                    <a href="#" class="promo_link">Claim Now →</a>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- Premiere Section -->
+        <!-- <section class="section">
+            <div class="container">
+                <div class="section_head">
+                    <h2 class="section_title">Premieres</h2>
+                    <a href="#" class="section_action">See All →</a>
+                </div>
+                <div class="grid grid--cards">
+                    <article class="card" tabindex="0" role="button" aria-label="Movie: Stellar Journey">
+                        <div class="card_img">
+                            <img src="https://picsum.photos/seed/premiere1/400/600" alt="Stellar Journey movie poster"/>
+                            <span class="card_badge badge badge--success">New</span>
+                        </div>
+                        <div class="card_body">
+                            <h3 class="card_title">Stellar Journey</h3>
+                            <p class="card_meta">Sci-Fi • 2h 45m</p>
+                            <p class="card_venue">📍 Cineplex Downtown</p>
+                            <div class="card_tags">
+                                <span class="card_tag">IMAX</span>
+                                <span class="card_tag">4DX</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" tabindex="0" role="button" aria-label="Movie: Night Whispers">
+                        <div class="card_img">
+                            <img src="https://picsum.photos/seed/premiere2/400/600" alt="Night Whispers movie poster"/>
+                            <span class="card_badge badge badge--warning">Hot</span>
+                        </div>
+                        <div class="card_body">
+                            <h3 class="card_title">Night Whispers</h3>
+                            <p class="card_meta">Thriller • 2h 15m</p>
+                            <p class="card_venue">📍 Grand Cinema</p>
+                            <div class="card_tags">
+                                <span class="card_tag">Dolby</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" tabindex="0" role="button" aria-label="Movie: Urban Legends">
+                        <div class="card_img">
+                            <img src="https://picsum.photos/seed/premiere3/400/600" alt="Urban Legends movie poster"/>
+                        </div>
+                        <div class="card_body">
+                            <h3 class="card_title">Urban Legends</h3>
+                            <p class="card_meta">Drama • 2h 30m</p>
+                            <p class="card_venue">📍 Metroplex Theater</p>
+                            <div class="card_tags">
+                                <span class="card_tag">3D</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" tabindex="0" role="button" aria-label="Movie: Ocean's Mystery">
+                        <div class="card_img">
+                            <img src="https://picsum.photos/seed/premiere4/400/600" alt="Ocean's Mystery movie poster"/>
+                            <span class="card_badge badge badge--success">New</span>
+                        </div>
+                        <div class="card_body">
+                            <h3 class="card_title">Ocean's Mystery</h3>
+                            <p class="card_meta">Adventure • 2h 20m</p>
+                            <p class="card_venue">📍 Ocean View Cinema</p>
+                            <div class="card_tags">
+                                <span class="card_tag">IMAX</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" tabindex="0" role="button" aria-label="Movie: Desert Storm">
+                        <div class="card_img">
+                            <img src="https://picsum.photos/seed/premiere5/400/600" alt="Desert Storm movie poster"/>
+                        </div>
+                        <div class="card_body">
+                            <h3 class="card_title">Desert Storm</h3>
+                            <p class="card_meta">Action • 2h 10m</p>
+                            <p class="card_venue">📍 Plaza Cinema</p>
+                            <div class="card_tags">
+                                <span class="card_tag">4K</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" tabindex="0" role="button" aria-label="Movie: Midnight Tales">
+                        <div class="card_img">
+                            <img src="https://picsum.photos/seed/premiere6/400/600" alt="Midnight Tales movie poster"/>
+                            <span class="card_badge badge badge--warning">Hot</span>
+                        </div>
+                        <div class="card_body">
+                            <h3 class="card_title">Midnight Tales</h3>
+                            <p class="card_meta">Horror • 1h 55m</p>
+                            <p class="card_venue">📍 Starlight Cinema</p>
+                            <div class="card_tags">
+                                <span class="card_tag">Dolby Atmos</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" tabindex="0" role="button" aria-label="Movie: Paradise Lost">
+                        <div class="card_img">
+                            <img src="https://picsum.photos/seed/premiere7/400/600" alt="Paradise Lost movie poster"/>
+                        </div>
+                        <div class="card_body">
+                            <h3 class="card_title">Paradise Lost</h3>
+                            <p class="card_meta">Romance • 2h 5m</p>
+                            <p class="card_venue">📍 Royal Theater</p>
+                            <div class="card_tags">
+                                <span class="card_tag">HD</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" tabindex="0" role="button" aria-label="Movie: Future World">
+                        <div class="card_img">
+                            <img src="https://picsum.photos/seed/premiere8/400/600" alt="Future World movie poster"/>
+                            <span class="card_badge badge badge--success">New</span>
+                        </div>
+                        <div class="card_body">
+                            <h3 class="card_title">Future World</h3>
+                            <p class="card_meta">Sci-Fi • 2h 35m</p>
+                            <p class="card_venue">📍 Tech Cinema</p>
+                            <div class="card_tags">
+                                <span class="card_tag">IMAX</span>
+                                <span class="card_tag">3D</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section> -->
+        <div id="premiere"></div>
+
+        <!-- Your Music Studio Section -->
+         <div id="music-studio"></div>
+        <!-- <section class="section">
+            <div class="container">
+                <div class="section_head">
+                    <h2 class="section_title">Your Music Studio</h2>
+                    <a href="#" class="section_action">See All →</a>
+                </div>
+                <div class="grid grid--cards">
+                    <article class="card" tabindex="0" role="button" aria-label="Concert: Jazz Night Live">
+                        <div class="card_img">
+                            <img src="https://picsum.photos/seed/music1/400/600" alt="Jazz Night Live concert poster"/>
+                            <span class="card_badge badge badge--warning">Continue12:09 PMHot</span>
+</div>
+<div class="card_body">
+<h3 class="card_title">Jazz Night Live</h3>
+<p class="card_meta">Dec 20, 2025 • 8:00 PM</p>
+<p class="card_venue">📍 Blue Note Jazz Club</p>
+<div class="card_tags">
+<span class="card_tag">Live</span>
+<span class="card_tag">Jazz</span>
+</div>
+</div>
+</article>
+                <article class="card" tabindex="0" role="button" aria-label="Concert: Rock Symphony">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/music2/400/600" alt="Rock Symphony concert poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Rock Symphony</h3>
+                        <p class="card_meta">Dec 22, 2025 • 7:30 PM</p>
+                        <p class="card_venue">📍 Madison Square Garden</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Rock</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Concert: Classical Evening">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/music3/400/600" alt="Classical Evening concert poster"/>
+                        <span class="card_badge badge badge--success">New</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Classical Evening</h3>
+                        <p class="card_meta">Dec 25, 2025 • 6:00 PM</p>
+                        <p class="card_venue">📍 Carnegie Hall</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Classical</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Concert: EDM Festival">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/music4/400/600" alt="EDM Festival concert poster"/>
+                        <span class="card_badge badge badge--warning">Hot</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">EDM Festival</h3>
+                        <p class="card_meta">Dec 27, 2025 • 9:00 PM</p>
+                        <p class="card_venue">📍 Electric Arena</p>
+                        <div class="card_tags">
+                            <span class="card_tag">EDM</span>
+                            <span class="card_tag">Festival</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Concert: Indie Nights">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/music5/400/600" alt="Indie Nights concert poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Indie Nights</h3>
+                        <p class="card_meta">Dec 28, 2025 • 8:30 PM</p>
+                        <p class="card_venue">📍 Brooklyn Bowl</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Indie</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Concert: Hip Hop Summit">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/music6/400/600" alt="Hip Hop Summit concert poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Hip Hop Summit</h3>
+                        <p class="card_meta">Dec 30, 2025 • 10:00 PM</p>
+                        <p class="card_venue">📍 Barclays Center</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Hip Hop</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Concert: Country Roads">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/music7/400/600" alt="Country Roads concert poster"/>
+                        <span class="card_badge badge badge--success">New</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Country Roads</h3>
+                        <p class="card_meta">Jan 1, 2026 • 7:00 PM</p>
+                        <p class="card_venue">📍 Grand Ole Opry</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Country</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Concert: Blues Brothers">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/music8/400/600" alt="Blues Brothers concert poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Blues Brothers</h3>
+                        <p class="card_meta">Jan 3, 2026 • 8:00 PM</p>
+                        <p class="card_venue">📍 House of Blues</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Blues</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Outdoor Events Section -->
+     <div id ="outdoor-event"></div>
+    <!-- <section class="section">
+        <div class="container">
+            <div class="section_head">
+                <h2 class="section_title">Outdoor Events</h2>
+                <a href="#" class="section_action">See All →</a>
+            </div>
+            <div class="grid grid--cards">
+                <article class="card" tabindex="0" role="button" aria-label="Event: Summer Music Festival">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/outdoor1/400/600" alt="Summer Music Festival poster"/>
+                        <span class="card_badge badge badge--warning">Hot</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Summer Music Festival</h3>
+                        <p class="card_meta">Dec 18, 2025 • 2:00 PM</p>
+                        <p class="card_venue">📍 Central Park</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Outdoor</span>
+                            <span class="card_tag">Music</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Food Truck Rally">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/outdoor2/400/600" alt="Food Truck Rally poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Food Truck Rally</h3>
+                        <p class="card_meta">Dec 19, 2025 • 12:00 PM</p>
+                        <p class="card_venue">📍 Brooklyn Bridge Park</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Food</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Art in the Park">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/outdoor3/400/600" alt="Art in the Park poster"/>
+                        <span class="card_badge badge badge--success">New</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Art in the Park</h3>
+                        <p class="card_meta">Dec 21, 2025 • 10:00 AM</p>
+                        <p class="card_venue">📍 Prospect Park</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Art</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Marathon 2025">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/outdoor4/400/600" alt="Marathon 2025 poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Marathon 2025</h3>
+                        <p class="card_meta">Dec 23, 2025 • 6:00 AM</p>
+                        <p class="card_venue">📍 City Streets</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Sports</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Farmers Market">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/outdoor5/400/600" alt="Farmers Market poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Farmers Market</h3>
+                        <p class="card_meta">Every Sunday • 8:00 AM</p>
+                        <p class="card_venue">📍 Union Square</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Market</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Yoga in the Park">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/outdoor6/400/600" alt="Yoga in the Park poster"/>
+                        <span class="card_badge badge badge--success">New</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Yoga in the Park</h3>
+                        <p class="card_meta">Daily • 7:00 AM</p>
+                        <p class="card_venue">📍 Battery Park</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Wellness</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Street Fair">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/outdoor7/400/600" alt="Street Fair poster"/>
+                        <span class="card_badge badge badge--warning">Hot</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Street Fair</h3>
+                        <p class="card_meta">Dec 26, 2025 • 11:00 AM</p>
+                        <p class="card_venue">📍 5th Avenue</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Fair</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Beach Cleanup">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/outdoor8/400/600" alt="Beach Cleanup poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Beach Cleanup</h3>
+                        <p class="card_meta">Dec 29, 2025 • 9:00 AM</p>
+                        <p class="card_venue">📍 Coney Island</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Community</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Popular Events Section -->
+     <div id="popular"></div>
+    <!-- <section class="section">
+        <div class="container">
+            <div class="section_head">
+                <h2 class="section_title">Popular Events</h2>
+                <a href="#" class="section_action">See All →</a>
+            </div>
+            <div class="grid grid--cards">
+                <article class="card" tabindex="0" role="button" aria-label="Event: Comedy Night">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/popular1/400/600" alt="Comedy Night poster"/>
+                        <span class="card_badge badge badge--warning">Hot</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Comedy Night</h3>
+                        <p class="card_meta">Dec 17, 2025 • 9:00 PM</p>
+                        <p class="card_venue">📍 Comedy Cellar</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Comedy</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Tech Conference">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/popular2/400/600" alt="Tech Conference poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Tech Conference</h3>
+                        <p class="card_meta">Dec 19-21, 2025 • 9:00 AM</p>
+                        <p class="card_venue">📍 Javits Center</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Tech</span>
+                            <span class="card_tag">3-Day</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Fashion Show">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/popular3/400/600" alt="Fashion Show poster"/>
+                        <span class="card_badge badge badge--success">New</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Fashion Show</h3>
+                        <p class="card_meta">Dec 24, 2025 • 6:00 PM</p>
+                        <p class="card_venue">📍 Lincoln Center</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Fashion</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Wine Tasting">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/popular4/400/600" alt="Wine Tasting poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Wine Tasting</h3>
+                        <p class="card_meta">Dec 26, 2025 • 7:00 PM</p>
+                        <p class="card_venue">📍 Chelsea Market</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Food & Drink</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Book Fair">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/popular5/400/600" alt="Book Fair poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Book Fair</h3>
+                        <p class="card_meta">Dec 27-29, 2025 • 10:00 AM</p>
+                        <p class="card_venue">📍 Bryant Park</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Books</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Photography Workshop">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/popular6/400/600" alt="Photography Workshop poster"/>
+                        <span class="card_badge badge badge--success">New</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Photography Workshop</h3>
+                        <p class="card_meta">Dec 28, 2025 • 2:00 PM</p>
+                        <p class="card_venue">📍 Soho Studio</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Workshop</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Dance Showcase">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/popular7/400/600" alt="Dance Showcase poster"/>
+                        <span class="card_badge badge badge--warning">Hot</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Dance Showcase</h3>
+                        <p class="card_meta">Dec 30, 2025 • 8:00 PM</p>
+                        <p class="card_venue">📍 Brooklyn Academy</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Dance</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Event: Film Festival">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/popular8/400/600" alt="Film Festival poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Film Festival</h3>
+                        <p class="card_meta">Jan 2-5, 2026 • Various</p>
+                        <p class="card_venue">📍 Film Forum</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Film</span>
+                            <span class="card_tag">4-Day</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Top Games & Sports Events Section -->
+     <div id="sport"></div>
+    <!-- <section class="section">
+        <div class="container">
+            <div class="section_head">
+                <h2 class="section_title">Top Games & Sports Events</h2>
+                <a href="#" class="section_action">See All →</a>
+            </div>
+            <div class="grid grid--cards">
+                <article class="card" tabindex="0" role="button" aria-label="Sports: NBA Finals">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/sports1/400/600" alt="NBA Finals poster"/>
+                        <span class="card_badge badge badge--warning">Hot</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">NBA Finals</h3>
+                        <p class="card_meta">Dec 18, 2025 • 7:00 PM</p>
+                        <p class="card_venue">📍 Madison Square Garden</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Basketball</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Sports: Yankees vs Red Sox">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/sports2/400/600" alt="Yankees vs Red Sox poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Yankees vs Red Sox</h3>
+                        <p class="card_meta">Dec 20, 2025 • 1:00 PM</p>
+                        <p class="card_venue">📍 Yankee Stadium</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Baseball</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Sports: UFC Fight Night">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/sports3/400/600" alt="UFC Fight Night poster"/>
+                        <span class="card_badge badge badge--success">New</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">UFC Fight Night</h3>
+                        <p class="card_meta">Dec 22, 2025 • 10:00 PM</p>
+                        <p class="card_venue">📍 Barclays Center</p>
+                        <div class="card_tags">
+                            <span class="card_tag">MMA</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Sports: Tennis Open">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/sports4/400/600" alt="Tennis Open poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Tennis Open</h3>
+                        <p class="card_meta">Dec 24, 2025 • 12:00 PM</p>
+                        <p class="card_venue">📍 Arthur Ashe Stadium</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Tennis</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Sports: Soccer Derby">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/sports5/400/600" alt="Soccer Derby poster"/>
+                        <span class="card_badge badge badge--warning">Hot</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Soccer Derby</h3>
+                        <p class="card_meta">Dec 26, 2025 • 3:00 PM</p>
+                        <p class="card_venue">📍 Red Bull Arena</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Soccer</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Sports: Hockey Championship">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/sports6/400/600" alt="Hockey Championship poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Hockey Championship</h3>
+                        <p class="card_meta">Dec 27, 2025 • 7:30 PM</p>
+                        <p class="card_venue">📍 Prudential Center</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Hockey</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Sports: Boxing Match">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/sports7/400/600" alt="Boxing Match poster"/>
+                        <span class="card_badge badge badge--success">New</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Boxing Match</h3>
+                        <p class="card_meta">Dec 29, 2025 • 9:00 PM</p>
+                        <p class="card_venue">📍 Barclays Center</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Boxing</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Sports: Golf Tournament">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/sports8/400/600" alt="Golf Tournament poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Golf Tournament</h3>
+                        <p class="card_meta">Dec 31, 2025 • 8:00 AM</p>
+                        <p class="card_venue">📍 Bethpage Black</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Golf</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Gaming Events Section -->
+     <div id="gaming-stort"></div>
+    <!-- <section class="section">
+        <div class="container">
+            <div class="section_head">
+                <h2 class="section_title">Gaming Events & Esports</h2>
+                <a href="#" class="section_action">See All →</a>
+            </div>
+            <div class="grid grid--cards">
+                <article class="card" tabindex="0" role="button" aria-label="Gaming: Esports Championship">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/gaming1/400/600" alt="Esports Championship poster"/>
+                        <span class="card_badge badge badge--warning">Hot</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Esports Championship</h3>
+                        <p class="card_meta">Dec 18, 2025 • 4:00 PM</p>
+                        <p class="card_venue">📍 Esports Arena</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Esports</span>
+                            <span class="card_tag">Live</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Gaming: VR Experience">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/gaming2/400/600" alt="VR Experience poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">VR Experience</h3>
+                        <p class="card_meta">Dec 20, 2025 • 12:00 PM</p>
+                        <p class="card_venue">📍 VR World NYC</p>
+                        <div class="card_tags">
+                            <span class="card_tag">VR</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Gaming: Gaming Expo">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/gaming3/400/600" alt="Gaming Expo poster"/>
+                        <span class="card_badge badge badge--success">New</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Gaming Expo</h3>
+                        <p class="card_meta">Dec 23-25, 2025 • 10:00 AM</p>
+                        <p class="card_venue">📍 Javits Center</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Expo</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Gaming: Retro Gaming Night">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/gaming4/400/600" alt="Retro Gaming Night poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Retro Gaming Night</h3>
+                        <p class="card_meta">Dec 26, 2025 • 6:00 PM</p>
+                        <p class="card_venue">📍 Barcade</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Retro</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Gaming: Board Game Tournament">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/gaming5/400/600" alt="Board Game Tournament poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Board Game Tournament</h3>
+                        <p class="card_meta">Dec 28, 2025 • 1:00 PM</p>
+                        <p class="card_venue">📍 Brooklyn Strategist</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Board Games</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Gaming: Streaming Meet & Greet">
+                    <div class="card_imgContinue12:11 PM">
+<img src="https://picsum.photos/seed/gaming6/400/600" alt="Streaming Meet & Greet poster"/>
+<span class="card_badge badge badge--warning">Hot</span>
+</div>
+<div class="card_body">
+<h3 class="card_title">Streaming Meet & Greet</h3>
+<p class="card_meta">Dec 30, 2025 • 3:00 PM</p>
+<p class="card_venue">📍 Twitch NYC</p>
+<div class="card_tags">
+<span class="card_tag">Streaming</span>
+</div>
+</div>
+</article>
+                <article class="card" tabindex="0" role="button" aria-label="Gaming: Cosplay Contest">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/gaming7/400/600" alt="Cosplay Contest poster"/>
+                        <span class="card_badge badge badge--success">New</span>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Cosplay Contest</h3>
+                        <p class="card_meta">Jan 2, 2026 • 2:00 PM</p>
+                        <p class="card_venue">📍 Comic Con</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Cosplay</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="card" tabindex="0" role="button" aria-label="Gaming: Speedrun Marathon">
+                    <div class="card_img">
+                        <img src="https://picsum.photos/seed/gaming8/400/600" alt="Speedrun Marathon poster"/>
+                    </div>
+                    <div class="card_body">
+                        <h3 class="card_title">Speedrun Marathon</h3>
+                        <p class="card_meta">Jan 4, 2026 • 12:00 PM</p>
+                        <p class="card_venue">📍 Online & In-Person</p>
+                        <div class="card_tags">
+                            <span class="card_tag">Speedrun</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section> -->
+
+    <!-- Trending Searches Section -->
+      <div id="trending"></div>
+    <!-- <section class="trending">
+        <div class="container">
+            <h2 class="trending_title">Trending Searches</h2>
+            <div class="trending_links">
+                <a href="#" class="trending_link">Action Movies</a>
+                <a href="#" class="trending_link">Comedy Shows</a>
+                <a href="#" class="trending_link">Music Concerts</a>
+                <a href="#" class="trending_link">Sports Events</a>
+                <a href="#" class="trending_link">Theater Plays</a>
+                <a href="#" class="trending_link">Art Exhibitions</a>
+                <a href="#" class="trending_link">Food Festivals</a>
+                <a href="#" class="trending_link">Gaming Tournaments</a>
+                <a href="#" class="trending_link">Family Events</a>
+                <a href="#" class="trending_link">Night Clubs</a>
+                <a href="#" class="trending_link">Adventure Activities</a>
+                <a href="#" class="trending_link">Wellness Workshops</a>
+            </div>
+        </div>
+    </section> -->
+</main>
+
+<!-- Footer -->
+  <div id="footer"></div>
+<!-- <footer class="footer">
+    <div class="container">
+        <div class="footer_main">
+            <div class="footer_brand">
+                <div class="footer_logo">ShowTime</div>
+                <p class="footer_description">
+                    ShowTime is your ultimate destination for booking tickets to movies, events, sports, concerts, and more. 
+                    Experience entertainment like never before with our easy-to-use platform, secure bookings, and exclusive deals. 
+                    Join millions of satisfied customers and never miss out on your favorite shows!
+                </p>
+                <div class="footer_social">
+                    <a href="#" class="footer_social_link" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer_social_link" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer_social_link" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="footer_social_link" aria-label="YouTube">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer_section">
+                <h3 class="footer_section_title">Company</h3>
+                <ul class="footer_links">
+                    <li><a href="#" class="footer_link">About Us</a></li>
+                    <li><a href="#" class="footer_link">Careers</a></li>
+                    <li><a href="#" class="footer_link">Press</a></li>
+                    <li><a href="#" class="footer_link">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer_section">
+                <h3 class="footer_section_title">Support</h3>
+                <ul class="footer_links">
+                    <li><a href="#" class="footer_link">Help Center</a></li>
+                    <li><a href="#" class="footer_link">Contact Us</a></li>
+                    <li><a href="#" class="footer_link">Safety</a></li>
+                    <li><a href="#" class="footer_link">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer_section">
+                <h3 class="footer_section_title">Legal</h3>
+                <ul class="footer_links">
+                    <li><a href="#" class="footer_link">Terms of Service</a></li>
+                    <li><a href="#" class="footer_link">Privacy Policy</a></li>
+                    <li><a href="#" class="footer_link">Cookie Policy</a></li>
+                    <li><a href="#" class="footer_link">Licenses</a></li>
+                </ul>
+            </div>
+        </div> -->
+
+        <!-- Map Section -->
+         <!-- <div class="footer_map">
+    <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.026836773642!2d85.3239602743176!3d27.71724502799913!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb190d0b9e4f6b%3A0xdd67c4a08d4a6de!2sKathmandu%2C%20Nepal!5e0!3m2!1sen!2snp!4v1700000000000!5m2!1sen!2snp"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="ShowTime Office Location - Kathmandu">
+    </iframe>
+</div>
+        
+
+        <div class="footer_bottom">
+            <p class="footer_copyright">
+                © 2025 ShowTime. All rights reserved.
+            </p>
+            <p class="footer_developer">
+                Developed by <strong>ShowTime Development Team</strong>
+            </p>
+        </div>
+    </div> -->
+</footer>
+<!-- <script>
+// ================================
+// Mobile Menu Toggle
+// ================================
+const hamburger = document.querySelector(".header_hamburger");
+const nav = document.querySelector(".header_nav");
+
+hamburger?.addEventListener("click", () => {
+    nav.classList.toggle("active");
+
+    // Add animation to hamburger
+    hamburger.classList.toggle("open");
+});
+
+// ================================
+// Smooth Scroll for Header Navigation
+// ================================
+document.querySelectorAll(".header_nav_link").forEach(link => {
+    link.addEventListener("click", (e) => {
+        const targetId = link.getAttribute("href");
+
+        if (targetId.startsWith("#")) {
+            e.preventDefault();
+            const section = document.querySelector(targetId);
+            section?.scrollIntoView({ behavior: "smooth" });
+        }
+    });
+});
+
+// ================================
+// Search Input Focus Glow
+// ================================
+const searchInput = document.querySelector(".header_search_input");
+
+searchInput?.addEventListener("focus", () => {
+    searchInput.style.borderColor = "var(--accent)";
+});
+
+searchInput?.addEventListener("blur", () => {
+    searchInput.style.borderColor = "var(--border)";
+});
+
+// ================================
+// Card Click Action
+// ================================
+document.querySelectorAll(".card").forEach(card => {
+    card.addEventListener("click", () => {
+        const title = card.querySelector(".card_title")?.textContent || "Item";
+        alert(`You clicked on: ${title}`);
+    });
+});
+
+// ================================
+// Hero CTA Buttons
+// ================================
+document.querySelectorAll(".hero_cta .btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        console.log(`Button clicked: ${btn.textContent.trim()}`);
+    });
+});
+
+// ================================
+// Sticky Header Shadow on Scroll
+// ================================
+window.addEventListener("scroll", () => {
+    const header = document.querySelector(".header");
+    if (window.scrollY > 10) {
+        header.style.boxShadow = "var(--shadow-md)";
+    } else {
+        header.style.boxShadow = "none";
+    }
+});
+</script> -->
+</body>
+</html>
+`
